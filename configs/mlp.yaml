@@ -1,0 +1,17 @@
+training:
+  data_paths:                # 数据路径列表
+    - "./data/matchups_patch_L8patch/train/patch32" # L8
+    - "./data/matchups_patch_DEM/train/patch32" # DEM
+
+  model: "mlp"  # 模型类型
+  loss: "MSELoss"   # 损失函数类型
+  bs: 10240            # 批量大小
+  n_workers: 4             # 数据加载线程数
+  lr: 0.001      # 学习率
+  epochs: 150                # 训练轮数
+
+
+logging:
+  logs_name: "mlp"  # Tensorboard日志名称
+  save_dir: "./save_model"   # 模型保存目录
+  save_name: "mlp"  # 保存模型名称

@@ -1,0 +1,19 @@
+training:
+  data_paths:
+    - "./data/matchups_patch_L8patch/train/patch32"
+    - "./data/matchups_patch_DEM/train/patch32"
+  features: "patches_rhorc"
+  targets: "patches_depth" 
+  model: "unetPlusPlus32"  # unet++ (without scSE)
+  loss: "MaskedCenterMSELoss_patch32"    # 损失函数类型
+  bs: 256
+  n_workers: 4 
+  lr: 1.0e-3
+  epochs: 150
+
+
+# log and save
+logging:
+  logs_name: "unet32PlusPlus"  # Tensorboard log
+  save_dir: "./save_model" 
+  save_name: "unet32PlusPlus"  # model save name

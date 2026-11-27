@@ -1,0 +1,20 @@
+training:
+  data_paths:                # 训练数据路径
+    - "./data/matchups_patch_L8patch/train/patch64"
+    - "./data/matchups_patch_DEM/train/patch64" 
+  features: "patches_rhorc"   # 特征目录名
+  targets: "patches_depth"    # 目标目录名
+  model: "unetPlusPlus64_attention"  # 模型类型
+  # loss: "MSELoss"   # 损失函数类型
+  loss: "MaskedCenterMSELoss_patch64"    # 损失函数类型
+  bs: 256
+  n_workers: 4             # smaller than cpu cores
+  lr: 1.0e-3
+  epochs: 150
+
+
+# log and save
+logging:
+  logs_name: "P64"  # Tensorboard日志名称
+  save_dir: "./save_model"   # 模型保存目录
+  save_name: "P64"  # 保存模型名称

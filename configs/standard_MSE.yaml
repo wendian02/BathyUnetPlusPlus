@@ -1,0 +1,20 @@
+training:
+  data_paths:                # 训练数据路径
+    - "./data/matchups_patch_L8patch/train/patch32" # L8
+    - "./data/matchups_patch_DEM/train/patch32" # DEM
+  features: "patches_rhorc"   # 特征目录名
+  targets: "patches_depth"    # 目标目录名
+  model: "unetPlusPlus32_attention"  # 模型类型
+  # loss: "MSELoss"   # 损失函数类型
+  loss: "MaskedMSELoss"   
+  bs: 256
+  n_workers: 4             # smaller than cpu cores
+  lr: 1.0e-3
+  epochs: 150
+
+
+# log and save
+logging:
+  logs_name: "standard_MSE"  # Tensorboard日志名称
+  save_dir: "./save_model"   # 模型保存目录
+  save_name: "standard_MSE"  # 保存模型名称

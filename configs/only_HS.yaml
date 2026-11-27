@@ -1,0 +1,18 @@
+training:
+  data_paths:
+    - "./data/matchups_patch_DEM/train/patch32" # HS
+  features: "patches_rhorc"
+  targets: "patches_depth"
+  model: "unetPlusPlus32_attention" 
+  loss: "MaskedCenterMSELoss_patch32"
+  bs: 256
+  n_workers: 4 
+  lr: 1.0e-3
+  epochs: 150
+
+
+# log and save
+logging:
+  logs_name: "only_HS"  # Tensorboard日志名称
+  save_dir: "./save_model"   # 模型保存目录
+  save_name: "only_HS"  # 保存模型名称

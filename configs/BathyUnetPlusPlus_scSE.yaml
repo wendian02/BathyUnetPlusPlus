@@ -1,0 +1,19 @@
+training:
+  data_paths:
+    - "./data/matchups_patch_L8patch/train/patch32" # L8 LSR
+    - "./data/matchups_patch_DEM/train/patch32" # ALB HSR
+  features: "patches_rhorc"
+  targets: "patches_depth"
+  model: "unetPlusPlus32_attention"  # unet++ with scSE
+  # loss: "MSELoss"   # 损失函数类型
+  loss: "MaskedCenterMSELoss_patch32"    # center mask loss
+  bs: 256
+  n_workers: 4             # smaller than cpu cores
+  lr: 1.0e-3
+  epochs: 150
+
+# log and save
+logging:
+  logs_name: "BathyUnetPlusPlus_scSE"  # Tensorboard日志名称
+  save_dir: "./save_model"   # 模型保存目录
+  save_name: "BathyUnetPlusPlus_scSE"  # 保存模型名称
