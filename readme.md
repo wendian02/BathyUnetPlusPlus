@@ -6,6 +6,8 @@ Lai, Wendian, Qi Zhao, Zhaotong Zhu, et al. “BathyUNet++: A Bathymetry Retriev
 
 ---
 
+To mask out optically deep water (ODW) using the same method as in our study, please refer to [OSW_S2](https://github.com/wendian02/OSW_S2).
+
 Download all model weights from: https://huggingface.co/datasets/wendian02/BathyUNetPlusPlus-model-weights/tree/main
 
 If you would like access to the training data or have any questions, please contact [wendian_lai@163.com](mailto:wendian_lai@163.com).
